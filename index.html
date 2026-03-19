@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QueueFreeze Lab</title>
+    <meta
+      name="description"
+      content="QueueFreeze Lab turns an overloaded work queue into a frozen now-lane, a parked backlog, a delay-risk note, and a forwardable client update."
+    />
+    <meta property="og:title" content="QueueFreeze Lab" />
+    <meta
+      property="og:description"
+      content="Freeze a noisy service queue into one clear delivery lane."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="mist mist-a"></div>
+    <div class="mist mist-b"></div>
+    <main class="page">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Queue control for freelancers and lean teams</p>
+          <h1>QueueFreeze Lab</h1>
+          <p class="hero-text">
+            Turn a crowded task queue into a frozen now-lane, a parked backlog,
+            a delivery-risk note, and a clean message that explains what moves
+            now and what waits.
+          </p>
+        </div>
+        <div class="hero-side">
+          <p class="mini-label">Useful for</p>
+          <ul>
+            <li>retainers overloaded with extra asks</li>
+            <li>client delivery sprints drifting off target</li>
+            <li>small teams protecting one deadline at a time</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="panel input-panel">
+          <div class="section-head">
+            <h2>Input</h2>
+            <p>Describe the queue, the goal, and what absolutely must stay active.</p>
+          </div>
+
+          <form id="freezeForm">
+            <label>
+              Project or account
+              <input
+                id="project"
+                name="project"
+                type="text"
+                placeholder="Launch support queue"
+              />
+            </label>
+
+            <label>
+              Current goal
+              <input
+                id="goal"
+                name="goal"
+                type="text"
+                placeholder="Ship launch-critical assets by Friday"
+              />
+            </label>
+
+            <label>
+              Full queue
+              <textarea
+                id="queue"
+                name="queue"
+                rows="6"
+                placeholder="Finalize landing page hero&#10;Approve ad copy&#10;Resize social image set&#10;Clean dashboard naming&#10;Polish internal notes"
+              ></textarea>
+            </label>
+
+            <label>
+              Freeze rule
+              <input
+                id="freezeRule"
+                name="freezeRule"
+                type="text"
+                placeholder="Only work directly tied to launch traffic stays active"
+              />
+            </label>
+
+            <label>
+              Main constraint
+              <input
+                id="constraint"
+                name="constraint"
+                type="text"
+                placeholder="Only one review window remains before launch"
+              />
+            </label>
+
+            <label>
+              Risk if queue stays unfrozen
+              <input
+                id="risk"
+                name="risk"
+                type="text"
+                placeholder="Launch slips and low-value tasks dilute execution quality"
+              />
+            </label>
+
+            <div class="actions">
+              <button type="submit">Build Frozen Queue</button>
+              <button type="button" id="sampleBtn" class="ghost">Load Sample</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="section-head">
+            <h2>Output</h2>
+            <p>Copy these blocks into email, Slack, Notion, or a project recap.</p>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card-head">
+                <h3>Frozen Now-Lane</h3>
+                <button data-copy="nowLane">Copy</button>
+              </div>
+              <pre id="nowLane"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Parked Backlog</h3>
+                <button data-copy="backlog">Copy</button>
+              </div>
+              <pre id="backlog"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Risk Note</h3>
+                <button data-copy="riskNote">Copy</button>
+              </div>
+              <pre id="riskNote"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Client Update</h3>
+                <button data-copy="message">Copy</button>
+              </div>
+              <pre id="message"></pre>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <footer class="panel footer">
+        <div>
+          <p class="mini-label">Crypto payout wallet</p>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+        </div>
+        <button id="copyWallet" class="ghost">Copy Wallet</button>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
